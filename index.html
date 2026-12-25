@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>वार्ड नं. 79, नगर निगम बीकानेर - जन समस्या निवारण एवं सुझाव पोर्टल</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #ea580c;
+      --primary-dark: #c2410c;
+      --primary-light: #fff7ed;
+      --primary-border: #fed7aa;
+    }
+    body.theme-blue {
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --primary-light: #eff6ff;
+      --primary-border: #bfdbfe;
+    }
+    body.theme-green {
+      --primary: #15803d;
+      --primary-dark: #166534;
+      --primary-light: #f0fdf4;
+      --primary-border: #bbf7d0;
+    }
+    body.theme-purple {
+      --primary: #6d28d9;
+      --primary-dark: #5b21b6;
+      --primary-light: #f5f3ff;
+      --primary-border: #ddd6fe;
+    }
+
+    body {
+      font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+    }
+    .bg-theme { background-color: var(--primary); }
+    .hover-bg-theme:hover { background-color: var(--primary-dark); }
+    .text-theme { color: var(--primary); }
+    .bg-theme-light { background-color: var(--primary-light); }
+    .border-theme { border-color: var(--primary-border); }
+    .border-theme-solid { border-color: var(--primary); }
+
+    .marquee-wrapper {
+      overflow: hidden;
+      white-space: nowrap;
+      position: relative;
+      width: 100%;
+    }
+    .marquee-content {
+      display: inline-block;
+      padding-left: 100%;
+      animation: marqueeScroll 22s linear infinite;
+    }
+    .marquee-wrapper:hover .marquee-content {
+      animation-play-state: paused;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .loader-spin {
+      border: 3px solid #f3f3f3;
+      border-top: 3px solid var(--primary);
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP UTILITY BAR -->
+  <div class="bg-slate-900 text-white text-xs py-2 px-3 sm:px-6">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="text-slate-400 hidden sm:inline" data-i18n="themeLabel">थीम:</span>
+        <button onclick="setTheme('saffron')" title="Saffron" class="w-4 h-4 rounded-full bg-orange-600 border border-white/70 hover:scale-110 transition"></button>
+        <button onclick="setTheme('blue')" title="Royal Blue" class="w-4 h-4 rounded-full bg-blue-600 border border-white/70 hover:scale-110 transition"></button>
+        <button onclick="setTheme('green')" title="Emerald Green" class="w-4 h-4 rounded-full bg-green-600 border border-white/70 hover:scale-110 transition"></button>
+        <button onclick="setTheme('purple')" title="Royal Purple" class="w-4 h-4 rounded-full bg-purple-600 border border-white/70 hover:scale-110 transition"></button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="toggleLanguage()" id="langToggleBtn" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 px-2.5 py-1 rounded text-xs font-semibold transition">
+          हिंदी / EN
+        </button>
+        <button onclick="switchMode('public')" id="btnModePublic" class="bg-theme px-2.5 py-1 rounded text-xs font-semibold text-white transition">
+          नागरिक पोर्टल
+        </button>
+        <button onclick="switchMode('admin')" id="btnModeAdmin" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 px-2.5 py-1 rounded text-xs font-semibold text-slate-200 transition">
+          🔒 Admin
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FESTIVAL / SHUBHKAMNA MOVING TICKER STRIP -->
+  <div id="festivalStrip" class="hidden bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm py-2 border-b border-amber-500 shadow-sm">
+    <div class="marquee-wrapper">
+      <div id="festivalStripText" class="marquee-content"></div>
+    </div>
+  </div>
+
+  <!-- MAIN HEADER -->
+  <header class="bg-white border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5 text-center sm:text-left">
+        <img id="headerLogoImg" src="" alt="Logo" class="hidden w-12 h-12 sm:w-14 sm:h-14 rounded-xl object-contain border border-slate-200 p-1 bg-white shadow-sm" />
+        <div>
+          <span class="inline-block bg-theme-light text-theme border border-theme text-[11px] font-bold px-2.5 py-0.5 rounded-full mb-1">
+            नगर निगम बीकानेर • वार्ड नं. 79
+          </span>
+          <h1 class="text-lg sm:text-2xl font-extrabold text-slate-900 leading-tight" data-i18n="portalTitle">
+            जन समस्या निवारण एवं सुझाव पोर्टल
+          </h1>
+          <p id="headerParshadSubtitle" class="hidden text-xs sm:text-sm font-semibold text-theme mt-0.5"></p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a id="headerHelplineLink" href="#" class="hidden items-center gap-1.5 bg-theme-light text-theme border border-theme px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold hover:opacity-90 transition">
+          <span>📞</span>
+          <span id="headerHelplineText"></span>
+        </a>
+        <img id="headerParshadImg" src="" alt="Parshad" class="hidden w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover border-2 border-theme-solid shadow-md" />
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== PUBLIC PORTAL VIEW ==================== -->
+  <main id="publicView" class="flex-1 max-w-4xl w-full mx-auto px-4 py-6">
+    <div class="grid grid-cols-3 gap-2 bg-white p-1.5 rounded-2xl shadow-sm border border-slate-200 mb-6">
+      <button onclick="switchPublicTab('complaint')" id="tabComplaint" class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold bg-theme text-white shadow transition" data-i18n="tabComplaint">
+        📝 शिकायत दर्ज करें
+      </button>
+      <button onclick="switchPublicTab('suggestion')" id="tabSuggestion" class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 transition" data-i18n="tabSuggestion">
+        💡 सुझाव दें
+      </button>
+      <button onclick="switchPublicTab('track')" id="tabTrack" class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 transition" data-i18n="tabTrack">
+        🔍 स्थिति जांचें
+      </button>
+    </div>
+
+    <!-- 1. COMPLAINT FORM SECTION -->
+    <section id="sectionComplaint" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7">
+      <div class="mb-5 pb-3 border-b border-slate-100">
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-800" data-i18n="compHeading">नई जन समस्या / शिकायत दर्ज करें</h2>
+        <p class="text-xs text-slate-500 mt-0.5" data-i18n="compSub">सफाई, सड़क, स्ट्रीट लाइट, पानी या सीवरेज से जुड़ी समस्या सीधे वार्ड कार्यालय को भेजें।</p>
+      </div>
+
+      <form id="complaintForm" onsubmit="handleComplaintSubmit(event)" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblName">आपका पूरा नाम *</label>
+            <input type="text" id="compName" required placeholder="उदा. रमेश शर्मा" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-orange-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblMobile">मोबाइल नंबर (10 अंक) *</label>
+            <input type="tel" id="compMobile" required pattern="[0-9]{10}" maxlength="10" placeholder="98290XXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-orange-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblEmailOpt">ईमेल ID (वैकल्पिक - ऑटो रसीद हेतु)</label>
+            <input type="email" id="compEmail" placeholder="name@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-orange-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblCategory">समस्या की श्रेणी *</label>
+            <select id="compCategory" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-orange-500">
+              <option value="सफाई एवं कचरा संग्रहण">सफाई एवं कचरा संग्रहण (Sanitation)</option>
+              <option value="सड़क एवं नाली मरम्मत">सड़क एवं नाली मरम्मत (Road & Drain)</option>
+              <option value="स्ट्रीट लाइट / बिजली">स्ट्रीट लाइट / बिजली (Street Light)</option>
+              <option value="पेयजल / सीवरेज">पेयजल / सीवरेज (Water & Sewerage)</option>
+              <option value="अतिक्रमण / आवारा पशु">अतिक्रमण / आवारा पशु (Encroachment/Stray)</option>
+              <option value="अन्य समस्या">अन्य समस्या (Other)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblAddress">पता / मोहल्ला / गली नंबर *</label>
+          <input type="text" id="compAddress" required placeholder="मकान नंबर, गली या मोहल्ले का नाम" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-orange-500" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblDesc">समस्या का पूरा विवरण *</label>
+          <textarea id="compDesc" rows="3" required placeholder="समस्या के बारे में विस्तार से लिखें..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-orange-500"></textarea>
+        </div>
+
+        <!-- SEPARATE CAMERA & GALLERY BUTTONS FOR CITIZEN -->
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="lblPhoto">समस्या की फोटो अपलोड करें (वैकल्पिक)</label>
+          <input type="file" id="compCameraInput" accept="image/*" capture="environment" onchange="compressComplaintPhoto(event)" class="hidden" />
+          <input type="file" id="compGalleryInput" accept="image/*" onchange="compressComplaintPhoto(event)" class="hidden" />
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" onclick="document.getElementById('compCameraInput').click()" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border border-theme bg-theme-light text-theme font-bold text-xs hover:opacity-90 transition">
+              <span>📷</span>
+              <span data-i18n="btnCamera">कैमरे से फोटो लें</span>
+            </button>
+            <button type="button" onclick="document.getElementById('compGalleryInput').click()" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border border-slate-300 bg-slate-50 text-slate-700 font-bold text-xs hover:bg-slate-100 transition">
+              <span>🖼️</span>
+              <span data-i18n="btnGallery">गैलरी से चुनें</span>
+            </button>
+          </div>
+          <div id="compPhotoPreviewWrap" class="hidden mt-2.5 flex items-center gap-3 bg-slate-50 p-2 rounded-xl border border-slate-200">
+            <img id="compPhotoPreview" src="" class="w-16 h-16 rounded-lg object-cover border border-slate-300" />
+            <div class="text-left">
+              <p class="text-[11px] font-bold text-green-700">✓ फोटो तैयार है (ऑटो-कंप्रेस्ड)</p>
+              <button type="button" onclick="clearComplaintPhoto()" class="text-xs text-red-600 font-bold underline mt-0.5">फोटो हटाएं</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MATH CAPTCHA -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold text-slate-700" data-i18n="lblCaptcha">सुरक्षा प्रश्न (CAPTCHA):</span>
+            <span id="captchaQuestion" class="bg-white border border-slate-300 px-3 py-1 rounded-lg font-extrabold text-sm text-theme tracking-wider"></span>
+            <button type="button" onclick="generateCaptcha()" title="Refresh Captcha" class="text-slate-500 hover:text-slate-800 font-bold px-2 py-1 text-base">↻</button>
+          </div>
+          <input type="number" id="captchaAnswer" required placeholder="उत्तर लिखें" class="w-full sm:w-36 px-3 py-2 rounded-lg border border-slate-300 text-sm font-bold text-center focus:outline-none focus:border-orange-500" />
+        </div>
+
+        <button type="submit" id="btnSubmitComp" class="w-full bg-theme hover-bg-theme text-white font-extrabold py-3 rounded-xl shadow-md transition flex items-center justify-center gap-2 text-sm">
+          <span data-i18n="btnSubmitComp">शिकायत दर्ज करें</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- 2. SUGGESTION FORM SECTION -->
+    <section id="sectionSuggestion" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7">
+      <div class="mb-5 pb-3 border-b border-slate-100">
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-800" data-i18n="suggHeading">वार्ड विकास हेतु अपना सुझाव दें</h2>
+        <p class="text-xs text-slate-500 mt-0.5" data-i18n="suggSub">वार्ड नं. 79 को स्वच्छ, सुंदर और बेहतर बनाने के लिए अपने विचार साझा करें।</p>
+      </div>
+
+      <form id="suggestionForm" onsubmit="handleSuggestionSubmit(event)" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblName">आपका पूरा नाम *</label>
+            <input type="text" id="suggName" required placeholder="आपका नाम" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-orange-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblMobile">मोबाइल नंबर (10 अंक) *</label>
+            <input type="tel" id="suggMobile" required pattern="[0-9]{10}" maxlength="10" placeholder="98290XXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-orange-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblEmailOpt">ईमेल ID (वैकल्पिक - ऑटो रसीद हेतु)</label>
+            <input type="email" id="suggEmail" placeholder="name@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-orange-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblSuggSubject">सुझाव का विषय *</label>
+            <input type="text" id="suggSubject" required placeholder="उदा. पार्क सौंदर्यीकरण / ट्रैफिक सुधार" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-orange-500" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblSuggDetail">आपका सुझाव *</label>
+          <textarea id="suggDesc" rows="4" required placeholder="अपना सुझाव विस्तार से लिखें..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-orange-500"></textarea>
+        </div>
+
+        <button type="submit" id="btnSubmitSugg" class="w-full bg-theme hover-bg-theme text-white font-extrabold py-3 rounded-xl shadow-md transition flex items-center justify-center gap-2 text-sm">
+          <span data-i18n="btnSubmitSugg">सुझाव सबमिट करें</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- 3. DUAL-FIELD LIVE TRACKING SECTION -->
+    <section id="sectionTrack" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7">
+      <div class="mb-5 pb-3 border-b border-slate-100">
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-800" data-i18n="trackHeading">शिकायत / सुझाव की लाइव स्थिति जांचें</h2>
+        <p class="text-xs text-slate-500 mt-0.5" data-i18n="trackSub">गोपनीयता सुरक्षा हेतु अपनी Tracking ID और पंजीकृत मोबाइल नंबर दोनों दर्ज करें।</p>
+      </div>
+
+      <form onsubmit="handleTrackSearch(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
+        <div>
+          <label class="block text-[11px] font-bold text-slate-600 mb-1" data-i18n="lblTrackId">Tracking ID *</label>
+          <input type="text" id="trackIdInput" required placeholder="W79-101 या S79-101" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold uppercase focus:outline-none focus:border-orange-500" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-600 mb-1" data-i18n="lblRegMobile">पंजीकृत मोबाइल नंबर *</label>
+          <input type="tel" id="trackMobileInput" required pattern="[0-9]{10}" maxlength="10" placeholder="10-अंकों का नंबर" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:outline-none focus:border-orange-500" />
+        </div>
+        <div class="flex items-end">
+          <button type="submit" id="btnTrackSearch" class="w-full bg-theme hover-bg-theme text-white font-extrabold py-2.5 px-4 rounded-xl shadow transition text-sm">
+            स्थिति देखें
+          </button>
+        </div>
+      </form>
+
+      <div id="trackResultArea" class="hidden"></div>
+    </section>
+  </main>
+
+  <!-- ==================== ADMIN PORTAL VIEW ==================== -->
+  <main id="adminView" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+    <div id="adminLoginBox" class="max-w-sm mx-auto bg-white rounded-2xl shadow-md border border-slate-200 p-6 text-center mt-6">
+      <div class="w-12 h-12 rounded-full bg-theme-light text-theme flex items-center justify-center mx-auto mb-3 text-xl">🔒</div>
+      <h2 class="text-lg font-extrabold text-slate-800">पार्षद कार्यालय एडमिन लॉगिन</h2>
+      <p class="text-xs text-slate-500 mt-1 mb-4">डैशबोर्ड खोलने के लिए 4-अंकों का Admin PIN दर्ज करें</p>
+      <form onsubmit="verifyAdminPin(event)" class="space-y-3">
+        <input type="password" id="adminPinInput" required maxlength="8" placeholder="••••" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-center text-lg font-extrabold tracking-widest focus:outline-none focus:border-orange-500" />
+        <button type="submit" id="btnAdminLogin" class="w-full bg-theme hover-bg-theme text-white font-extrabold py-2.5 rounded-xl shadow transition text-sm">
+          लॉगिन करें
+        </button>
+      </form>
+    </div>
+
+    <div id="adminDashboard" class="hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-800">वार्ड नं. 79 — एडमिन डैशबोर्ड</h2>
+          <p class="text-xs text-slate-500">शिकायतों का निस्तारण करें और पोर्टल सेटिंग्स अपडेट करें</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="refreshAdminData()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-xl text-xs font-bold">↻ रि
