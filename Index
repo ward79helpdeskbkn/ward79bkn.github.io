@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>वार्ड नं. 79, नगर निगम बीकानेर - जन समस्या निवारण एवं सुझाव पोर्टल</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #ea580c;
+      --primary-dark: #c2410c;
+      --primary-light: #fff7ed;
+      --primary-border: #fed7aa;
+    }
+    body.theme-blue {
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --primary-light: #eff6ff;
+      --primary-border: #bfdbfe;
+    }
+    body.theme-green {
+      --primary: #15803d;
+      --primary-dark: #166534;
+      --primary-light: #f0fdf4;
+      --primary-border: #bbf7d0;
+    }
+    body.theme-purple {
+      --primary: #6d28d9;
+      --primary-dark: #5b21b6;
+      --primary-light: #f5f3ff;
+      --primary-border: #ddd6fe;
+    }
+
+    body {
+      font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+    }
+    .bg-theme { background-color: var(--primary); }
+    .hover-bg-theme:hover { background-color: var(--primary-dark); }
+    .text-theme { color: var(--primary); }
+    .bg-theme-light { background-color: var(--primary-light); }
+    .border-theme { border-color: var(--primary-border); }
+    .border-theme-solid { border-color: var(--primary); }
+
+    .marquee-wrapper {
+      overflow: hidden;
+      white-space: nowrap;
+      position: relative;
+      width: 100%;
+    }
+    .marquee-content {
+      display: inline-block;
+      padding-left: 100%;
+      animation: marqueeScroll 22s linear infinite;
+    }
+    .marquee-wrapper:hover .marquee-content {
+      animation-play-state: paused;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .loader-spin {
+      border: 3px solid #f3f3f3;
+      border-top: 3px solid var(--primary);
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP UTILITY BAR -->
+  <div class="bg-slate-900 text-white text-xs py-2 px-3 sm:px-6">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="text-slate-400 hidden sm:inline" data-i18n="themeLabel">थीम:</span>
+        <button onclick="setTheme('saffron')" title="Saffron" class="w-4 h-4 rounded-full bg-orange-600 border border-white/70 hover:scale-110 transition"></button>
+        <button onclick="setTheme('blue')" title="Royal Blue" class="w-4 h-4 rounded-full bg-blue-600 border border-white/70 hover:scale-110 transition"></button>
+        <button onclick="setTheme('green')" title="Emerald Green" class="w-4 h-4 rounded-full bg-green-600 border border-white/70 hover:scale-110 transition"></button>
+        <button onclick="setTheme('purple')" title="Royal Purple" class="w-4 h-4 rounded-full bg-purple-600 border border-white/70 hover:scale-110 transition"></button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="toggleLanguage()" id="langToggleBtn" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 px-2.5 py-1 rounded text-xs font-semibold transition">
+          हिंदी / EN
+        </button>
+        <button onclick="switchMode('public')" id="btnModePublic" class="bg-theme px-2.5 py-1 rounded text-xs font-semibold text-white transition">
+          नागरिक पोर्टल
+        </button>
+        <button onclick="switchMode('admin')" id="btnModeAdmin" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 px-2.5 py-1 rounded text-xs font-semibold text-slate-200 transition">
+          🔒 Admin
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FESTIVAL / SHUBHKAMNA MOVING TICKER STRIP -->
+  <div id="festivalStrip" class="hidden bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm py-2 border-b border-amber-500 shadow-sm">
+    <div class="marquee-wrapper">
+      <div id="festivalStripText" class="marquee-content"></div>
+    </div>
+  </div>
+
+  <!-- MAIN HEADER -->
+  <header class="bg-white border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5 text-center sm:text-left">
+        <img id="headerLogoImg" src="" alt="Logo" class="hidden w-12 h-12 sm:w-14 sm:h-14 rounded-xl object-contain border border-slate-200 p-1 bg-white shadow-sm" />
+        <div>
+          <span class="inline-block bg-theme-light text-theme border border-theme text-[11px] font-bold px-2.5 py-0.5 rounded-full mb-1">
+            नगर निगम बीकानेर • वार्ड नं. 79
+          </span>
+          <h1 class="text-lg sm:text-2xl font-extrabold text-slate-900 leading-tight" data-i18n="portalTitle">
+            जन समस्या निवारण एवं सुझाव पोर्टल
+          </h1>
+          <p id="headerParshadSubtitle" class="hidden text-xs sm:text-sm font-semibold text-theme mt-0.5"></p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a id="headerHelplineLink" href="#" class="hidden items-center gap-1.5 bg-theme-light text-theme border border-theme px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold hover:opacity-90 transition">
+          <span>📞</span>
+          <span id="headerHelplineText"></span>
+        </a>
+        <img id="headerParshadImg" src="" alt="Parshad" class="hidden w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover border-2 border-theme-solid shadow-md" />
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== PUBLIC PORTAL VIEW ==================== -->
+  <main id="publicView" class="flex-1 max-w-4xl w-full mx-auto px-4 py-6">
+    <div class="grid grid-cols-3 gap-2 bg-white p-1.5 rounded-2xl shadow-sm border border-slate-200 mb-6">
+      <button onclick="switchPublicTab('complaint')" id="tabComplaint" class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold bg-theme text-white shadow transition" data-i18n="tabComplaint">
+        📝 शिकायत दर्ज करें
+      </button>
+      <button onclick="switchPublicTab('suggestion')" id="tabSuggestion" class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 transition" data-i18n="tabSuggestion">
+        💡 सुझाव दें
+      </button>
+      <button onclick="switchPublicTab('track')" id="tabTrack" class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 transition" data-i18n="tabTrack">
+        🔍 स्थिति जांचें
+      </button>
+    </div>
+
+    <!-- 1. COMPLAINT FORM SECTION -->
+    <section id="sectionComplaint" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7">
+      <div class="mb-5 pb-3 border-b border-slate-100">
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-800" data-i18n="compHeading">नई जन समस्या / शिकायत दर्ज करें</h2>
+        <p class="text-xs text-slate-500 mt-0.5" data-i18n="compSub">सफाई, सड़क, स्ट्रीट लाइट, पानी या सीवरेज से जुड़ी समस्या सीधे वार्ड कार्यालय को भेजें।</p>
+      </div>
+
+      <form id="complaintForm" onsubmit="handleComplaintSubmit(event)" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblName">आपका पूरा नाम *</label>
+            <input type="text" id="compName" required placeholder="उदा. रमेश शर्मा" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-orange-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblMobile">मोबाइल नंबर (10 अंक) *</label>
+            <input type="tel" id="compMobile" required pattern="[0-9]{10}" maxlength="10" placeholder="98290XXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-orange-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblEmailOpt">ईमेल ID (वैकल्पिक - ऑटो रसीद हेतु)</label>
+            <input type="email" id="compEmail" placeholder="name@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-orange-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblCategory">समस्या की श्रेणी *</label>
+            <select id="compCategory" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-orange-500">
+              <option value="सफाई एवं कचरा संग्रहण">सफाई एवं कचरा संग्रहण (Sanitation)</option>
+              <option value="सड़क एवं नाली मरम्मत">सड़क एवं नाली मरम्मत (Road & Drain)</option>
+              <option value="स्ट्रीट लाइट / बिजली">स्ट्रीट लाइट / बिजली (Street Light)</option>
+              <option value="पेयजल / सीवरेज">पेयजल / सीवरेज (Water & Sewerage)</option>
+              <option value="अतिक्रमण / आवारा पशु">अतिक्रमण / आवारा पशु (Encroachment/Stray)</option>
+              <option value="अन्य समस्या">अन्य समस्या (Other)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblAddress">पता / मोहल्ला / गली नंबर *</label>
+          <input type="text" id="compAddress" required placeholder="मकान नंबर, गली या मोहल्ले का नाम" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-orange-500" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblDesc">समस्या का पूरा विवरण *</label>
+          <textarea id="compDesc" rows="3" required placeholder="समस्या के बारे में विस्तार से लिखें..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-orange-500"></textarea>
+        </div>
+
+        <!-- SEPARATE CAMERA & GALLERY BUTTONS FOR CITIZEN -->
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="lblPhoto">समस्या की फोटो अपलोड करें (वैकल्पिक)</label>
+          <input type="file" id="compCameraInput" accept="image/*" capture="environment" onchange="compressComplaintPhoto(event)" class="hidden" />
+          <input type="file" id="compGalleryInput" accept="image/*" onchange="compressComplaintPhoto(event)" class="hidden" />
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" onclick="document.getElementById('compCameraInput').click()" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border border-theme bg-theme-light text-theme font-bold text-xs hover:opacity-90 transition">
+              <span>📷</span>
+              <span data-i18n="btnCamera">कैमरे से फोटो लें</span>
+            </button>
+            <button type="button" onclick="document.getElementById('compGalleryInput').click()" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border border-slate-300 bg-slate-50 text-slate-700 font-bold text-xs hover:bg-slate-100 transition">
+              <span>🖼️</span>
+              <span data-i18n="btnGallery">गैलरी से चुनें</span>
+            </button>
+          </div>
+          <div id="compPhotoPreviewWrap" class="hidden mt-2.5 flex items-center gap-3 bg-slate-50 p-2 rounded-xl border border-slate-200">
+            <img id="compPhotoPreview" src="" class="w-16 h-16 rounded-lg object-cover border border-slate-300" />
+            <div class="text-left">
+              <p class="text-[11px] font-bold text-green-700">✓ फोटो तैयार है (ऑटो-कंप्रेस्ड)</p>
+              <button type="button" onclick="clearComplaintPhoto()" class="text-xs text-red-600 font-bold underline mt-0.5">फोटो हटाएं</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MATH CAPTCHA -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold text-slate-700" data-i18n="lblCaptcha">सुरक्षा प्रश्न (CAPTCHA):</span>
+            <span id="captchaQuestion" class="bg-white border border-slate-300 px-3 py-1 rounded-lg font-extrabold text-sm text-theme tracking-wider"></span>
+            <button type="button" onclick="generateCaptcha()" title="Refresh Captcha" class="text-slate-500 hover:text-slate-800 font-bold px-2 py-1 text-base">↻</button>
+          </div>
+          <input type="number" id="captchaAnswer" required placeholder="उत्तर लिखें" class="w-full sm:w-36 px-3 py-2 rounded-lg border border-slate-300 text-sm font-bold text-center focus:outline-none focus:border-orange-500" />
+        </div>
+
+        <button type="submit" id="btnSubmitComp" class="w-full bg-theme hover-bg-theme text-white font-extrabold py-3 rounded-xl shadow-md transition flex items-center justify-center gap-2 text-sm">
+          <span data-i18n="btnSubmitComp">शिकायत दर्ज करें</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- 2. SUGGESTION FORM SECTION -->
+    <section id="sectionSuggestion" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7">
+      <div class="mb-5 pb-3 border-b border-slate-100">
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-800" data-i18n="suggHeading">वार्ड विकास हेतु अपना सुझाव दें</h2>
+        <p class="text-xs text-slate-500 mt-0.5" data-i18n="suggSub">वार्ड नं. 79 को स्वच्छ, सुंदर और बेहतर बनाने के लिए अपने विचार साझा करें।</p>
+      </div>
+
+      <form id="suggestionForm" onsubmit="handleSuggestionSubmit(event)" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblName">आपका पूरा नाम *</label>
+            <input type="text" id="suggName" required placeholder="आपका नाम" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-orange-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblMobile">मोबाइल नंबर (10 अंक) *</label>
+            <input type="tel" id="suggMobile" required pattern="[0-9]{10}" maxlength="10" placeholder="98290XXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-orange-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblEmailOpt">ईमेल ID (वैकल्पिक - ऑटो रसीद हेतु)</label>
+            <input type="email" id="suggEmail" placeholder="name@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-orange-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblSuggSubject">सुझाव का विषय *</label>
+            <input type="text" id="suggSubject" required placeholder="उदा. पार्क सौंदर्यीकरण / ट्रैफिक सुधार" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-orange-500" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblSuggDetail">आपका सुझाव *</label>
+          <textarea id="suggDesc" rows="4" required placeholder="अपना सुझाव विस्तार से लिखें..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-orange-500"></textarea>
+        </div>
+
+        <button type="submit" id="btnSubmitSugg" class="w-full bg-theme hover-bg-theme text-white font-extrabold py-3 rounded-xl shadow-md transition flex items-center justify-center gap-2 text-sm">
+          <span data-i18n="btnSubmitSugg">सुझाव सबमिट करें</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- 3. DUAL-FIELD LIVE TRACKING SECTION -->
+    <section id="sectionTrack" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7">
+      <div class="mb-5 pb-3 border-b border-slate-100">
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-800" data-i18n="trackHeading">शिकायत / सुझाव की लाइव स्थिति जांचें</h2>
+        <p class="text-xs text-slate-500 mt-0.5" data-i18n="trackSub">गोपनीयता सुरक्षा हेतु अपनी Tracking ID और पंजीकृत मोबाइल नंबर दोनों दर्ज करें।</p>
+      </div>
+
+      <form onsubmit="handleTrackSearch(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
+        <div>
+          <label class="block text-[11px] font-bold text-slate-600 mb-1" data-i18n="lblTrackId">Tracking ID *</label>
+          <input type="text" id="trackIdInput" required placeholder="W79-101 या S79-101" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold uppercase focus:outline-none focus:border-orange-500" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-600 mb-1" data-i18n="lblRegMobile">पंजीकृत मोबाइल नंबर *</label>
+          <input type="tel" id="trackMobileInput" required pattern="[0-9]{10}" maxlength="10" placeholder="10-अंकों का नंबर" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:outline-none focus:border-orange-500" />
+        </div>
+        <div class="flex items-end">
+          <button type="submit" id="btnTrackSearch" class="w-full bg-theme hover-bg-theme text-white font-extrabold py-2.5 px-4 rounded-xl shadow transition text-sm">
+            स्थिति देखें
+          </button>
+        </div>
+      </form>
+
+      <div id="trackResultArea" class="hidden"></div>
+    </section>
+  </main>
+
+  <!-- ==================== ADMIN PORTAL VIEW ==================== -->
+  <main id="adminView" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+    <div id="adminLoginBox" class="max-w-sm mx-auto bg-white rounded-2xl shadow-md border border-slate-200 p-6 text-center mt-6">
+      <div class="w-12 h-12 rounded-full bg-theme-light text-theme flex items-center justify-center mx-auto mb-3 text-xl">🔒</div>
+      <h2 class="text-lg font-extrabold text-slate-800">पार्षद कार्यालय एडमिन लॉगिन</h2>
+      <p class="text-xs text-slate-500 mt-1 mb-4">डैशबोर्ड खोलने के लिए 4-अंकों का Admin PIN दर्ज करें</p>
+      <form onsubmit="verifyAdminPin(event)" class="space-y-3">
+        <input type="password" id="adminPinInput" required maxlength="8" placeholder="••••" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-center text-lg font-extrabold tracking-widest focus:outline-none focus:border-orange-500" />
+        <button type="submit" id="btnAdminLogin" class="w-full bg-theme hover-bg-theme text-white font-extrabold py-2.5 rounded-xl shadow transition text-sm">
+          लॉगिन करें
+        </button>
+      </form>
+    </div>
+
+    <div id="adminDashboard" class="hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-800">वार्ड नं. 79 — एडमिन डैशबोर्ड</h2>
+          <p class="text-xs text-slate-500">शिकायतों का निस्तारण करें और पोर्टल सेटिंग्स अपडेट करें</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="refreshAdminData()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-xl text-xs font-bold">↻ रिफ्रेश</button>
+          <button onclick="logoutAdmin()" class="bg-red-50 hover:bg-red-100 text-red-600 px-3 py-1.5 rounded-xl text-xs font-bold">लॉगआउट</button>
+        </div>
+      </div>
+
+      <div class="flex gap-2 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm">
+        <button onclick="switchAdminTab('complaints')" id="adminTabComp" class="flex-1 py-2 rounded-xl text-xs sm:text-sm font-bold bg-theme text-white">
+          शिकायतें (<span id="countComp">0</span>)
+        </button>
+        <button onclick="switchAdminTab('suggestions')" id="adminTabSugg" class="flex-1 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100">
+          सुझाव (<span id="countSugg">0</span>)
+        </button>
+        <button onclick="switchAdminTab('settings')" id="adminTabSet" class="flex-1 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100">
+          ⚙️ सेटिंग्स व ब्रांडिंग
+        </button>
+      </div>
+
+      <div id="adminCompSection" class="space-y-3"></div>
+      <div id="adminSuggSection" class="hidden space-y-3"></div>
+
+      <div id="adminSettingsSection" class="hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+        <h3 class="text-base font-extrabold text-slate-800 mb-4 pb-2 border-b">पोर्टल सेटिंग्स एवं ब्रांडिंग (Google Sheet में सेव होगी)</h3>
+        <form onsubmit="saveAdminSettingsForm(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">पार्षद का नाम (खाली रखने पर छिपा रहेगा)</label>
+              <input type="text" id="setParshadName" placeholder="उदा. पार्षद शीतल भाटी" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">हेल्पलाइन नंबर</label>
+              <input type="text" id="setHelpline" placeholder="उदा. 98290XXXXX" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">छोटा लोगो (फाइल चुनें या URL पेस्ट करें)</label>
+              <input type="file" accept="image/*" onchange="handleAdminImageUpload(event, 'setHeaderLogo', 'previewHeaderLogo')" class="w-full text-xs text-slate-500 mb-1.5" />
+              <input type="text" id="setHeaderLogo" oninput="toggleImgPreview('previewHeaderLogo', this.value)" placeholder="या लोगो का Image URL पेस्ट करें" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white" />
+              <div class="mt-2 flex items-center gap-2">
+                <img id="previewHeaderLogo" src="" class="hidden w-12 h-12 rounded-lg object-contain border bg-white p-1" />
+                <button type="button" onclick="clearAdminImage('setHeaderLogo', 'previewHeaderLogo')" class="text-xs text-red-600 font-bold underline">हटाएं</button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">पार्षद की फोटो (फाइल चुनें या URL पेस्ट करें)</label>
+              <input type="file" accept="image/*" onchange="handleAdminImageUpload(event, 'setParshadPhoto', 'previewParshadPhoto')" class="w-full text-xs text-slate-500 mb-1.5" />
+              <input type="text" id="setParshadPhoto" oninput="toggleImgPreview('previewParshadPhoto', this.value)" placeholder="या फोटो का Image URL पेस्ट करें" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white" />
+              <div class="mt-2 flex items-center gap-2">
+                <img id="previewParshadPhoto" src="" class="hidden w-12 h-12 rounded-full object-cover border bg-white" />
+                <button type="button" onclick="clearAdminImage('setParshadPhoto', 'previewParshadPhoto')" class="text-xs text-red-600 font-bold underline">हटाएं</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-blue-50/70 p-3.5 rounded-xl border border-blue-200">
+            <label class="block text-xs font-bold text-blue-900 mb-1">समाधान व सुझाव के जवाब हेतु दूसरी Gmail ID (Gmail Alias)</label>
+            <input type="email" id="setNotifyEmail" placeholder="दूसरी वेरिफाइड Gmail ID लिखें (खाली छोड़ने पर मुख्य ID से मेल जाएगा)" class="w-full px-3 py-2 rounded-xl border border-blue-300 text-sm bg-white" />
+            <p class="text-[11px] text-blue-700 mt-1">नोट: नई शिकायत/सुझाव की रसीद पहली (Primary) ID से जाएगी, और समाधान (Resolved) व सुझाव के जवाब इस दूसरी ID से जाएंगे।</p>
+          </div>
+
+          <div class="bg-amber-50/70 p-3.5 rounded-xl border border-amber-200 space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-800 mb-1">चलती हुई शुभकामना पट्टी का संदेश (Festival Marquee Text)</label>
+              <input type="text" id="setFestivalMsg" placeholder="संदेश लिखें (खाली छोड़ने पर पट्टी छिप जाएगी)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">प्रारंभ दिनांक (Start Date)</label>
+                <input type="date" id="setFestivalStart" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">समाप्ति दिनांक (End Date)</label>
+                <input type="date" id="setFestivalEnd" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Instagram Link</label>
+              <input type="url" id="setInstaUrl" placeholder="https://instagram.com/..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Facebook Link</label>
+              <input type="url" id="setFbUrl" placeholder="https://facebook.com/..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Admin PIN बदलें</label>
+              <input type="text" id="setAdminPin" required maxlength="8" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold" />
+            </div>
+          </div>
+
+          <button type="submit" id="btnSaveSettings" class="bg-theme hover-bg-theme text-white font-extrabold px-6 py-2.5 rounded-xl shadow text-sm">
+            सेटिंग्स सेव करें
+          </button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== CITIZEN RECEIPT SUCCESS MODAL ==================== -->
+  <div id="receiptModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center shadow-2xl border border-slate-100">
+      <div class="w-14 h-14 rounded-full bg-green-100 text-green-600 flex items-center justify-center mx-auto mb-3 text-2xl font-bold">✓</div>
+      <h3 id="modalTitle" class="text-xl font-extrabold text-slate-900">शिकायत सफलतापूर्वक दर्ज!</h3>
+      <p class="text-xs text-slate-600 mt-1">आपका आवेदन वार्ड नं. 79, नगर निगम बीकानेर में दर्ज कर लिया गया है।</p>
+
+      <div class="bg-theme-light border border-theme rounded-2xl p-4 my-4">
+        <div class="text-xs text-slate-600 font-semibold">आपका Tracking ID नंबर:</div>
+        <div id="modalTrackingId" class="text-2xl sm:text-3xl font-extrabold text-theme tracking-wider my-1">W79-101</div>
+        <div class="text-xs text-slate-700">पंजीकृत मोबाइल नंबर: <strong id="modalRegisteredMobile"></strong></div>
+      </div>
+
+      <div id="modalEmailBadge" class="hidden bg-blue-50 text-blue-800 border border-blue-200 rounded-xl p-2.5 text-xs font-semibold mb-3">
+        ✉️ रसीद आपके ईमेल पर भेज दी गई है।
+      </div>
+
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-[11px] text-slate-600 mb-4">
+        🛡️ स्थिति जांचने के लिए Tracking ID और पंजीकृत मोबाइल नंबर दोनों सुरक्षित रखें।
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+        <button onclick="shareReceiptOnWhatsApp()" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2.5 px-3 rounded-xl text-xs shadow transition">
+          📲 WhatsApp पर भेजें
+        </button>
+        <button onclick="copyTrackingId()" id="btnCopyId" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-2.5 px-3 rounded-xl text-xs transition">
+          📋 ID कॉपी करें
+        </button>
+        <button onclick="closeReceiptModal()" class="bg-theme hover-bg-theme text-white font-bold py-2.5 px-3 rounded-xl text-xs shadow transition">
+          ठीक है (Done)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN RESOLUTION SLIP WHATSAPP MODAL ==================== -->
+  <div id="adminSlipModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center shadow-2xl border border-slate-100">
+      <div class="w-14 h-14 rounded-full bg-green-100 text-green-600 flex items-center justify-center mx-auto mb-3 text-2xl font-bold">✓</div>
+      <h3 class="text-lg font-extrabold text-slate-900">रिकॉर्ड सफलतापूर्वक अपडेट हो गया!</h3>
+      <p id="adminSlipEmailInfo" class="text-xs text-slate-600 mt-1"></p>
+
+      <div class="bg-theme-light border border-theme rounded-2xl p-4 my-4 text-left text-xs space-y-1.5">
+        <div><span class="text-slate-500 font-semibold">Tracking ID:</span> <strong id="slipTrackId" class="text-theme text-sm"></strong></div>
+        <div><span class="text-slate-500 font-semibold">नागरिक का नाम:</span> <strong id="slipCitizenName" class="text-slate-800"></strong></div>
+        <div><span class="text-slate-500 font-semibold">मोबाइल नंबर:</span> <strong id="slipCitizenMobile" class="text-slate-800"></strong></div>
+        <div><span class="text-slate-500 font-semibold">नवीनतम स्थिति:</span> <span id="slipStatusBadge" class="px-2 py-0.5 rounded-full font-extrabold bg-green-100 text-green-800"></span></div>
+        <div class="pt-1 border-t border-theme"><span class="text-slate-500 font-semibold block">कार्यालय टिप्पणी:</span> <p id="slipRemarks" class="text-slate-800 font-medium mt-0.5"></p></div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <button onclick="sendAdminSlipToCitizenWhatsApp()" class="bg-green-600 hover:bg-green-700 text-white font-extrabold py-3 px-3 rounded-xl text-xs shadow transition flex items-center justify-center gap-1.5">
+          <span>📲</span>
+          <span>नागरिक को WhatsApp पर स्लिप भेजें</span>
+        </button>
+        <button onclick="closeAdminSlipModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-3 px-3 rounded-xl text-xs transition">
+          बंद करें (Close)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-900 text-slate-300 py-5 px-4 mt-10">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+      <div class="text-center sm:text-left">
+        <p class="font-bold text-white">वार्ड नं. 79, नगर निगम बीकानेर (राजस्थान)</p>
+        <p id="footerParshadText" class="text-slate-400 mt-0.5">जन समस्या निवारण एवं सुझाव पोर्टल</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <a id="footerInstaLink" href="#" target="_blank" rel="noopener" aria-label="Instagram" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-pink-600 flex items-center justify-center text-white transition">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <a id="footerFbLink" href="#" target="_blank" rel="noopener" aria-label="Facebook" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-blue-600 flex items-center justify-center text-white transition">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbw47ytmZZVpl3QQBKyCLjSoONK-DmZPyGt4bqPheTaeigwgOgF0nJABq9W7QPn38076jw/exec";
+
+    async function callBackendApi(payloadObj) {
+      const response = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payloadObj)
+      });
+      if (!response.ok) {
+        throw new Error('Server connection failed (' + response.status + ')');
+      }
+      return await response.json();
+    }
+
+    let currentLang = 'hi';
+    let captchaExpected = 0;
+    let compressedPhotoBase64 = '';
+    let lastReceiptData = {};
+    let activeAdminPin = '';
+    let adminRecordsMap = {};
+    let adminResolvedPhotosMap = {};
+    let lastAdminSlipData = {};
+
+    const I18N = {
+      hi: {
+        themeLabel: 'थीम:',
+        portalTitle: 'जन समस्या निवारण एवं सुझाव पोर्टल',
+        tabComplaint: '📝 शिकायत दर्ज करें',
+        tabSuggestion: '💡 सुझाव दें',
+        tabTrack: '🔍 स्थिति जांचें',
+        compHeading: 'नई जन समस्या / शिकायत दर्ज करें',
+        compSub: 'सफाई, सड़क, स्ट्रीट लाइट, पानी या सीवरेज से जुड़ी समस्या सीधे वार्ड कार्यालय को भेजें।',
+        lblName: 'आपका पूरा नाम *',
+        lblMobile: 'मोबाइल नंबर (10 अंक) *',
+        lblEmailOpt: 'ईमेल ID (वैकल्पिक - ऑटो रसीद हेतु)',
+        lblCategory: 'समस्या की श्रेणी *',
+        lblAddress: 'पता / मोहल्ला / गली नंबर *',
+        lblDesc: 'समस्या का पूरा विवरण *',
+        lblPhoto: 'समस्या की फोटो अपलोड करें (वैकल्पिक)',
+        btnCamera: 'कैमरे से फोटो लें',
+        btnGallery: 'गैलरी से चुनें',
+        lblCaptcha: 'सुरक्षा प्रश्न (CAPTCHA):',
+        btnSubmitComp: 'शिकायत दर्ज करें',
+        suggHeading: 'वार्ड विकास हेतु अपना सुझाव दें',
+        suggSub: 'वार्ड नं. 79 को स्वच्छ, सुंदर और बेहतर बनाने के लिए अपने विचार साझा करें।',
+        lblSuggSubject: 'सुझाव का विषय *',
+        lblSuggDetail: 'आपका सुझाव *',
+        btnSubmitSugg: 'सुझाव सबमिट करें',
+        trackHeading: 'शिकायत / सुझाव की लाइव स्थिति जांचें',
+        trackSub: 'गोपनीयता सुरक्षा हेतु अपनी Tracking ID और पंजीकृत मोबाइल नंबर दोनों दर्ज करें।',
+        lblTrackId: 'Tracking ID *',
+        lblRegMobile: 'पंजीकृत मोबाइल नंबर *'
+      },
+      en: {
+        themeLabel: 'Theme:',
+        portalTitle: 'Public Grievance & Suggestion Portal',
+        tabComplaint: '📝 Lodge Complaint',
+        tabSuggestion: '💡 Give Suggestion',
+        tabTrack: '🔍 Track Status',
+        compHeading: 'Register New Public Grievance',
+        compSub: 'Report sanitation, road, street light, water or sewerage issues directly to Ward 79 office.',
+        lblName: 'Your Full Name *',
+        lblMobile: 'Mobile Number (10 Digits) *',
+        lblEmailOpt: 'Email ID (Optional - for Auto Receipt)',
+        lblCategory: 'Issue Category *',
+        lblAddress: 'Address / Mohalla / Street No. *',
+        lblDesc: 'Problem Description *',
+        lblPhoto: 'Upload Photo (Optional)',
+        btnCamera: 'Take Photo (Camera)',
+        btnGallery: 'Choose from Gallery',
+        lblCaptcha: 'Security Check (CAPTCHA):',
+        btnSubmitComp: 'Submit Complaint',
+        suggHeading: 'Share Your Suggestion for Ward Development',
+        suggSub: 'Share ideas to make Ward No. 79 cleaner and better.',
+        lblSuggSubject: 'Suggestion Subject *',
+        lblSuggDetail: 'Your Suggestion *',
+        btnSubmitSugg: 'Submit Suggestion',
+        trackHeading: 'Live Status Tracking',
+        trackSub: 'Enter both Tracking ID and Registered Mobile Number for privacy verification.',
+        lblTrackId: 'Tracking ID *',
+        lblRegMobile: 'Registered Mobile Number *'
+      }
+    };
+
+    window.onload = function() {
+      generateCaptcha();
+      loadPortalSettings();
+    };
+
+    function setTheme(theme) {
+      document.body.className = 'min-h-screen flex flex-col ' + (theme === 'saffron' ? '' : 'theme-' + theme);
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'hi' ? 'en' : 'hi';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[currentLang][key]) el.textContent = I18N[currentLang][key];
+      });
+    }
+
+    function generateCaptcha() {
+      const a = Math.floor(Math.random() * 9) + 1;
+      const b = Math.floor(Math.random() * 9) + 1;
+      captchaExpected = a + b;
+      document.getElementById('captchaQuestion').textContent = `${a} + ${b} = ?`;
+      document.getElementById('captchaAnswer').value = '';
+    }
+
+    function switchMode(mode) {
+      const pub = document.getElementById('publicView');
+      const adm = document.getElementById('adminView');
+      const btnP = document.getElementById('btnModePublic');
+      const btnA = document.getElementById('btnModeAdmin');
+      if (mode === 'public') {
+        pub.classList.remove('hidden');
+        adm.classList.add('hidden');
+        btnP.className = 'bg-theme px-2.5 py-1 rounded text-xs font-semibold text-white transition';
+        btnA.className = 'bg-slate-800 hover:bg-slate-700 border border-slate-600 px-2.5 py-1 rounded text-xs font-semibold text-slate-200 transition';
+      } else {
+        pub.classList.add('hidden');
+        adm.classList.remove('hidden');
+        btnA.className = 'bg-theme px-2.5 py-1 rounded text-xs font-semibold text-white transition';
+        btnP.className = 'bg-slate-800 hover:bg-slate-700 border border-slate-600 px-2.5 py-1 rounded text-xs font-semibold text-slate-200 transition';
+      }
+    }
+
+    function switchPublicTab(tab) {
+      ['complaint', 'suggestion', 'track'].forEach(t => {
+        const sec = document.getElementById('section' + t.charAt(0).toUpperCase() + t.slice(1));
+        const btn = document.getElementById('tab' + t.charAt(0).toUpperCase() + t.slice(1));
+        if (t === tab) {
+          sec.classList.remove('hidden');
+          btn.className = 'py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold bg-theme text-white shadow transition';
+        } else {
+          sec.classList.add('hidden');
+          btn.className = 'py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 transition';
+        }
+      });
+    }
+
+    async function loadPortalSettings() {
+      try {
+        const s = await callBackendApi({ action: 'getPortalSettings' });
+        applySettingsToUI(s);
+      } catch (err) {
+        console.warn('Settings load pending:', err);
+      }
+    }
+
+    function applySettingsToUI(s) {
+      if (!s) return;
+      const sub = document.getElementById('headerParshadSubtitle');
+      const foot = document.getElementById('footerParshadText');
+      if (s.PARSHAD_NAME && s.PARSHAD_NAME.trim() !== '') {
+        sub.textContent = s.PARSHAD_NAME;
+        sub.classList.remove('hidden');
+        foot.textContent = s.PARSHAD_NAME + ' • जन समस्या निवारण एवं सुझाव पोर्टल';
+      } else {
+        sub.classList.add('hidden');
+        foot.textContent = 'जन समस्या निवारण एवं सुझाव पोर्टल';
+      }
+
+      const logoImg = document.getElementById('headerLogoImg');
+      if (s.HEADER_LOGO && s.HEADER_LOGO.trim() !== '') {
+        logoImg.src = s.HEADER_LOGO;
+        logoImg.classList.remove('hidden');
+      } else {
+        logoImg.classList.add('hidden');
+      }
+
+      const pImg = document.getElementById('headerParshadImg');
+      if (s.PARSHAD_PHOTO && s.PARSHAD_PHOTO.trim() !== '') {
+        pImg.src = s.PARSHAD_PHOTO;
+        pImg.classList.remove('hidden');
+      } else {
+        pImg.classList.add('hidden');
+      }
+
+      const hLink = document.getElementById('headerHelplineLink');
+      if (s.HELPLINE_NUMBER && s.HELPLINE_NUMBER.trim() !== '') {
+        document.getElementById('headerHelplineText').textContent = s.HELPLINE_NUMBER;
+        hLink.href = 'tel:' + s.HELPLINE_NUMBER;
+        hLink.classList.remove('hidden');
+        hLink.classList.add('flex');
+      } else {
+        hLink.classList.add('hidden');
+      }
+
+      const strip = document.getElementById('festivalStrip');
+      const msg = (s.FESTIVAL_MSG || '').trim();
+      if (msg) {
+        const today = new Date().toISOString().split('T')[0];
+        const startOk = !s.FESTIVAL_START_DATE || today >= s.FESTIVAL_START_DATE;
+        const endOk = !s.FESTIVAL_END_DATE || today <= s.FESTIVAL_END_DATE;
+        if (startOk && endOk) {
+          document.getElementById('festivalStripText').textContent = '✨ ' + msg + ' ✨';
+          strip.classList.remove('hidden');
+        } else {
+          strip.classList.add('hidden');
+        }
+      } else {
+        strip.classList.add('hidden');
+      }
+
+      document.getElementById('footerInstaLink').href = s.INSTAGRAM_URL || '#';
+      document.getElementById('footerFbLink').href = s.FACEBOOK_URL || '#';
+    }
+
+    function compressImageFile(file, maxW, quality, callback) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', quality);
+          callback(compressedDataUrl);
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function compressComplaintPhoto(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      compressImageFile(file, 500, 0.6, function(dataUrl) {
+        compressedPhotoBase64 = dataUrl;
+        document.getElementById('compPhotoPreview').src = compressedPhotoBase64;
+        document.getElementById('compPhotoPreviewWrap').classList.remove('hidden');
+      });
+    }
+
+    function clearComplaintPhoto() {
+      compressedPhotoBase64 = '';
+      document.getElementById('compCameraInput').value = '';
+      document.getElementById('compGalleryInput').value = '';
+      document.getElementById('compPhotoPreviewWrap').classList.add('hidden');
+    }
+
+    function compressAdminResolutionPhoto(e, trackingId) {
+      const file = e.target.files[0];
+      if (!file) return;
+      compressImageFile(file, 500, 0.6, function(dataUrl) {
+        adminResolvedPhotosMap[trackingId] = dataUrl;
+        const preview = document.getElementById('resPrev_' + trackingId);
+        const wrap = document.getElementById('resWrap_' + trackingId);
+        if (preview) preview.src = dataUrl;
+        if (wrap) wrap.classList.remove('hidden');
+      });
+    }
+
+    function clearAdminResolutionPhoto(trackingId) {
+      delete adminResolvedPhotosMap[trackingId];
+      const cam = document.getElementById('resCam_' + trackingId);
+      const gal = document.getElementById('resGal_' + trackingId);
+      const wrap = document.getElementById('resWrap_' + trackingId);
+      if (cam) cam.value = '';
+      if (gal) gal.value = '';
+      if (wrap) wrap.classList.add('hidden');
+    }
+
+    async function handleComplaintSubmit(e) {
+      e.preventDefault();
+      const ans = parseInt(document.getElementById('captchaAnswer').value, 10);
+      if (ans !== captchaExpected) {
+        alert(currentLang === 'hi' ? 'गलत CAPTCHA उत्तर! कृपया सही जोड़ लिखें।' : 'Wrong CAPTCHA answer! Please enter the correct sum.');
+        generateCaptcha();
+        return;
+      }
+
+      const btn = document.getElementById('btnSubmitComp');
+      btn.disabled = true;
+      btn.innerHTML = '<div class="loader-spin"></div>';
+
+      const payload = {
+        name: document.getElementById('compName').value,
+        mobile: document.getElementById('compMobile').value,
+        email: document.getElementById('compEmail').value,
+        category: document.getElementById('compCategory').value,
+        address: document.getElementById('compAddress').value,
+        description: document.getElementById('compDesc').value,
+        photoBase64: compressedPhotoBase64
+      };
+
+      try {
+        const res = await callBackendApi({ action: 'submitComplaint', payload: payload });
+        btn.disabled = false;
+        btn.textContent = I18N[currentLang].btnSubmitComp;
+        if (res && res.success) {
+          lastReceiptData = {
+            type: 'शिकायत',
+            trackingId: res.trackingId,
+            mobile: res.mobile,
+            category: payload.category,
+            dateTime: res.dateTime
+          };
+          document.getElementById('complaintForm').reset();
+          clearComplaintPhoto();
+          generateCaptcha();
+          openReceiptModal('शिकायत सफलतापूर्वक दर्ज!', res);
+        } else {
+          alert('त्रुटि हुई: ' + (res.message || 'Unknown error'));
+        }
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = I18N[currentLang].btnSubmitComp;
+        alert('नेटवर्क त्रुटि: ' + err.message);
+      }
+    }
+
+    async function handleSuggestionSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btnSubmitSugg');
+      btn.disabled = true;
+      btn.innerHTML = '<div class="loader-spin"></div>';
+
+      const payload = {
+        name: document.getElementById('suggName').value,
+        mobile: document.getElementById('suggMobile').value,
+        email: document.getElementById('suggEmail').value,
+        subject: document.getElementById('suggSubject').value,
+        suggestion: document.getElementById('suggDesc').value
+      };
+
+      try {
+        const res = await callBackendApi({ action: 'submitSuggestion', payload: payload });
+        btn.disabled = false;
+        btn.textContent = I18N[currentLang].btnSubmitSugg;
+        if (res && res.success) {
+          lastReceiptData = {
+            type: 'सुझाव',
+            trackingId: res.trackingId,
+            mobile: res.mobile,
+            category: payload.subject,
+            dateTime: res.dateTime
+          };
+          document.getElementById('suggestionForm').reset();
+          openReceiptModal('सुझाव सफलतापूर्वक दर्ज!', res);
+        } else {
+          alert('त्रुटि हुई: ' + (res.message || 'Unknown error'));
+        }
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = I18N[currentLang].btnSubmitSugg;
+        alert('नेटवर्क त्रुटि: ' + err.message);
+      }
+    }
+
+    function openReceiptModal(titleText, res) {
+      document.getElementById('modalTitle').textContent = titleText;
+      document.getElementById('modalTrackingId').textContent = res.trackingId;
+      document.getElementById('modalRegisteredMobile').textContent = res.mobile;
+      const emailBadge = document.getElementById('modalEmailBadge');
+      if (res.emailSent) {
+        emailBadge.classList.remove('hidden');
+      } else {
+        emailBadge.classList.add('hidden');
+      }
+      document.getElementById('receiptModal').classList.remove('hidden');
+    }
+
+    function closeReceiptModal() {
+      document.getElementById('receiptModal').classList.add('hidden');
+    }
+
+    function copyTrackingId() {
+      const id = document.getElementById('modalTrackingId').textContent;
+      navigator.clipboard.writeText(id);
+      const btn = document.getElementById('btnCopyId');
+      btn.textContent = '✓ कॉपी हो गया';
+      setTimeout(() => { btn.textContent = '📋 ID कॉपी करें'; }, 2000);
+    }
+
+    function shareReceiptOnWhatsApp() {
+      const r = lastReceiptData;
+      const text =
+        `*वार्ड नं. 79, नगर निगम बीकानेर*\n` +
+        `जन समस्या निवारण एवं सुझाव पोर्टल\n\n` +
+        `✅ *${r.type} रसीद*\n` +
+        `• *Tracking ID:* ${r.trackingId}\n` +
+        `• *मोबाइल नंबर:* ${r.mobile}\n` +
+        `• *श्रेणी/विषय:* ${r.category}\n` +
+        `• *दिनांक:* ${r.dateTime}\n\n` +
+        `पोर्टल लिंक: ${window.location.href}`;
+      window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+    }
+
+    async function handleTrackSearch(e) {
+      e.preventDefault();
+      const id = document.getElementById('trackIdInput').value.trim();
+      const mob = document.getElementById('trackMobileInput').value.trim();
+      const area = document.getElementById('trackResultArea');
+      area.classList.remove('hidden');
+      area.innerHTML = '<div class="flex justify-center py-6"><div class="loader-spin"></div></div>';
+
+      try {
+        const res = await callBackendApi({ action: 'trackStatus', trackingId: id, mobile: mob });
+        if (!res.found) {
+          area.innerHTML = `<div class="bg-red-50 border border-red-200 text-red-700 p-4 rounded-xl text-xs font-bold">${res.message}</div>`;
+          return;
+        }
+        const badgeColor = (res.status === 'Resolved' || res.status === 'Implemented')
+          ? 'bg-green-100 text-green-800'
+          : (res.status === 'In Progress' || res.status === 'Under Review' ? 'bg-blue-100 text-blue-800' : 'bg-amber-100 text-amber-800');
+        area.innerHTML = `
+          <div class="border border-slate-200 rounded-2xl p-4 sm:p-5 bg-slate-50 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+              <div>
+                <span class="text-xs text-slate-500 font-bold">Tracking ID:</span>
+                <span class="text-base font-extrabold text-theme ml-1">${res.trackingId}</span>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold ${badgeColor}">${res.status}</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <div><strong class="text-slate-600">नाम:</strong> ${res.name}</div>
+              <div><strong class="text-slate-600">दर्ज दिनांक:</strong> ${res.dateTime}</div>
+              <div><strong class="text-slate-600">श्रेणी / विषय:</strong> ${res.category}</div>
+              <div><strong class="text-slate-600">अंतिम अपडेट:</strong> ${res.updatedAt}</div>
+            </div>
+            <div class="text-xs bg-white p-3 rounded-xl border border-slate-200">
+              <strong class="text-slate-700 block mb-1">विवरण:</strong>
+              <p class="text-slate-600">${res.description}</p>
+            </div>
+            <div class="text-xs bg-theme-light p-3 rounded-xl border border-theme">
+              <strong class="text-theme block mb-1">कार्यालय टिप्पणी (Admin Remarks):</strong>
+              <p class="text-slate-800 font-semibold">${res.remarks || 'कार्रवाई प्रक्रियाधीन है।'}</p>
+            </div>
+          </div>`;
+      } catch (err) {
+        area.innerHTML = `<div class="bg-red-50 border border-red-200 text-red-700 p-4 rounded-xl text-xs font-bold">त्रुटि: ${err.message}</div>`;
+      }
+    }
+
+    async function verifyAdminPin(e) {
+      e.preventDefault();
+      const pin = document.getElementById('adminPinInput').value.trim();
+      const btn = document.getElementById('btnAdminLogin');
+      btn.disabled = true;
+      btn.textContent = 'जाँच हो रही है...';
+
+      try {
+        const res = await callBackendApi({ action: 'adminLoginAndFetch', pin: pin });
+        btn.disabled = false;
+        btn.textContent = 'लॉगिन करें';
+        if (!res.success) {
+          alert(res.message);
+          return;
+        }
+        activeAdminPin = pin;
+        document.getElementById('adminLoginBox').classList.add('hidden');
+        document.getElementById('adminDashboard').classList.remove('hidden');
+        renderAdminDashboard(res);
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = 'लॉगिन करें';
+        alert('लॉगिन त्रुटि: ' + err.message);
+      }
+    }
+
+    async function refreshAdminData() {
+      if (!activeAdminPin) return;
+      try {
+        const res = await callBackendApi({ action: 'adminLoginAndFetch', pin: activeAdminPin });
+        if (res.success) renderAdminDashboard(res);
+      } catch (err) {
+        alert('रिफ्रेश त्रुटि: ' + err.message);
+      }
+    }
+
+    function logoutAdmin() {
+      activeAdminPin = '';
+      document.getElementById('adminPinInput').value = '';
+      document.getElementById('adminDashboard').classList.add('hidden');
+      document.getElementById('adminLoginBox').classList.remove('hidden');
+    }
+
+    function switchAdminTab(tab) {
+      document.getElementById('adminCompSection').classList.toggle('hidden', tab !== 'complaints');
+      document.getElementById('adminSuggSection').classList.toggle('hidden', tab !== 'suggestions');
+      document.getElementById('adminSettingsSection').classList.toggle('hidden', tab !== 'settings');
+
+      ['Comp', 'Sugg', 'Set'].forEach(k => {
+        const isMatch = (k === 'Comp' && tab === 'complaints') || (k === 'Sugg' && tab === 'suggestions') || (k === 'Set' && tab === 'settings');
+        document.getElementById('adminTab' + k).className = isMatch
+          ? 'flex-1 py-2 rounded-xl text-xs sm:text-sm font-bold bg-theme text-white'
+          : 'flex-1 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100';
+      });
+    }
+
+    function renderAdminDashboard(data) {
+      adminRecordsMap = {};
+      data.complaints.forEach(c => { adminRecordsMap[c.trackingId] = { ...c, recordType: 'Complaint', title: c.category }; });
+      data.suggestions.forEach(s => { adminRecordsMap[s.trackingId] = { ...s, recordType: 'Suggestion', title: s.subject }; });
+
+      document.getElementById('countComp').textContent = data.complaints.length;
+      document.getElementById('countSugg').textContent = data.suggestions.length;
+
+      const compBox = document.getElementById('adminCompSection');
+      if (data.complaints.length === 0) {
+        compBox.innerHTML = '<div class="bg-white p-6 rounded-2xl text-center text-xs text-slate-500">अभी तक कोई शिकायत दर्ज नहीं हुई है।</div>';
+      } else {
+        compBox.innerHTML = data.complaints.map(c => `
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+            <div class="flex flex-wrap justify-between items-start gap-2">
+              <div>
+                <span class="font-extrabold text-theme text-sm">${c.trackingId}</span>
+                <span class="text-xs text-slate-500 ml-2">${c.dateTime}</span>
+                <h4 class="font-bold text-slate-900 text-sm mt-0.5">${c.name} • 📞 ${c.mobile}</h4>
+                <p class="text-xs text-slate-600">📍 ${c.address} | 🏷️ ${c.category}</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-800">${c.status}</span>
+            </div>
+            <p class="text-xs text-slate-700 bg-slate-50 p-2.5 rounded-xl">${c.description}</p>
+            ${c.photo ? `<img src="${c.photo}" class="w-24 h-24 object-cover rounded-lg border" />` : ''}
+
+            <!-- ADMIN RESOLUTION PHOTO: CAMERA + GALLERY + AUTO COMPRESSION -->
+            <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200 space-y-2">
+              <label class="block text-[11px] font-bold text-slate-700">निवारण कार्य की फोटो (वैकल्पिक - ऑटो कंप्रेस होकर ईमेल व रिकॉर्ड में जुड़ेगी):</label>
+              <input type="file" id="resCam_${c.trackingId}" accept="image/*" capture="environment" onchange="compressAdminResolutionPhoto(event, '${c.trackingId}')" class="hidden" />
+              <input type="file" id="resGal_${c.trackingId}" accept="image/*" onchange="compressAdminResolutionPhoto(event, '${c.trackingId}')" class="hidden" />
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="document.getElementById('resCam_${c.trackingId}').click()" class="flex items-center justify-center gap-1 py-1.5 px-2.5 rounded-lg border border-theme bg-theme-light text-theme font-bold text-[11px]">
+                  <span>📷</span><span>कैमरे से फोटो लें</span>
+                </button>
+                <button type="button" onclick="document.getElementById('resGal_${c.trackingId}').click()" class="flex items-center justify-center gap-1 py-1.5 px-2.5 rounded-lg border border-slate-300 bg-white text-slate-700 font-bold text-[11px]">
+                  <span>🖼️</span><span>गैलरी से चुनें</span>
+                </button>
+              </div>
+              <div id="resWrap_${c.trackingId}" class="hidden flex items-center gap-2.5 pt-1">
+                <img id="resPrev_${c.trackingId}" src="" class="w-14 h-14 rounded-lg object-cover border border-slate-300" />
+                <div>
+                  <p class="text-[11px] font-bold text-green-700">✓ निवारण फोटो कंप्रेस हो गई</p>
+                  <button type="button" onclick="clearAdminResolutionPhoto('${c.trackingId}')" class="text-[11px] text-red-600 font-bold underline">फोटो हटाएं</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 border-t">
+              <select id="st_${c.trackingId}" class="px-2.5 py-1.5 rounded-lg border text-xs font-bold">
+                <option value="Pending" ${c.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                <option value="In Progress" ${c.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
+                <option value="Resolved" ${c.status === 'Resolved' ? 'selected' : ''}>Resolved</option>
+              </select>
+              <input type="text" id="rm_${c.trackingId}" value="${c.remarks || ''}" placeholder="टिप्पणी लिखें..." class="px-2.5 py-1.5 rounded-lg border text-xs" />
+              <button id="btnUpd_${c.trackingId}" onclick="updateRecordStatus('Complaint', '${c.trackingId}')" class="bg-theme hover-bg-theme text-white font-bold py-1.5 px-3 rounded-lg text-xs">अपडेट करें</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const suggBox = document.getElementById('adminSuggSection');
+      if (data.suggestions.length === 0) {
+        suggBox.innerHTML = '<div class="bg-white p-6 rounded-2xl text-center text-xs text-slate-500">अभी तक कोई सुझाव प्राप्त नहीं हुआ है।</div>';
+      } else {
+        suggBox.innerHTML = data.suggestions.map(s => `
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+            <div class="flex flex-wrap justify-between items-start gap-2">
+              <div>
+                <span class="font-extrabold text-theme text-sm">${s.trackingId}</span>
+                <span class="text-xs text-slate-500 ml-2">${s.dateTime}</span>
+                <h4 class="font-bold text-slate-900 text-sm mt-0.5">${s.name} • 📞 ${s.mobile}</h4>
+                <p class="text-xs text-slate-600 font-semibold">विषय: ${s.subject}</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-800">${s.status}</span>
+            </div>
+            <p class="text-xs text-slate-700 bg-slate-50 p-2.5 rounded-xl">${s.suggestion}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 border-t">
+              <select id="st_${s.trackingId}" class="px-2.5 py-1.5 rounded-lg border text-xs font-bold">
+                <option value="Received" ${s.status === 'Received' ? 'selected' : ''}>Received</option>
+                <option value="Under Review" ${s.status === 'Under Review' ? 'selected' : ''}>Under Review</option>
+                <option value="Implemented" ${s.status === 'Implemented' ? 'selected' : ''}>Implemented</option>
+              </select>
+              <input type="text" id="rm_${s.trackingId}" value="${s.remarks || ''}" placeholder="जवाब लिखें..." class="px-2.5 py-1.5 rounded-lg border text-xs" />
+              <button id="btnUpd_${s.trackingId}" onclick="updateRecordStatus('Suggestion', '${s.trackingId}')" class="bg-theme hover-bg-theme text-white font-bold py-1.5 px-3 rounded-lg text-xs">अपडेट करें</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const st = data.settings || {};
+      const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+      setVal('setParshadName', st.PARSHAD_NAME);
+      setVal('setHelpline', st.HELPLINE_NUMBER);
+      setVal('setHeaderLogo', st.HEADER_LOGO);
+      setVal('setParshadPhoto', st.PARSHAD_PHOTO);
+      setVal('setNotifyEmail', st.NOTIFY_FROM_EMAIL);
+      setVal('setFestivalMsg', st.FESTIVAL_MSG);
+      setVal('setFestivalStart', st.FESTIVAL_START_DATE);
+      setVal('setFestivalEnd', st.FESTIVAL_END_DATE);
+      setVal('setInstaUrl', st.INSTAGRAM_URL);
+      setVal('setFbUrl', st.FACEBOOK_URL);
+      setVal('setAdminPin', st.ADMIN_PIN || '7979');
+
+      toggleImgPreview('previewHeaderLogo', st.HEADER_LOGO);
+      toggleImgPreview('previewParshadPhoto', st.PARSHAD_PHOTO);
+    }
+
+    function toggleImgPreview(imgId, src) {
+      const img = document.getElementById(imgId);
+      if (!img) return;
+      if (src && src.trim() !== '') {
+        img.src = src;
+        img.classList.remove('hidden');
+      } else {
+        img.src = '';
+        img.classList.add('hidden');
+      }
+    }
+
+    function handleAdminImageUpload(e, hiddenInputId, previewImgId) {
+      const file = e.target.files[0];
+      if (!file) return;
+      compressImageFile(file, 150, 0.65, function(dataUrl) {
+        document.getElementById(hiddenInputId).value = dataUrl;
+        toggleImgPreview(previewImgId, dataUrl);
+      });
+    }
+
+    function clearAdminImage(hiddenInputId, previewImgId) {
+      document.getElementById(hiddenInputId).value = '';
+      toggleImgPreview(previewImgId, '');
+    }
+
+    async function updateRecordStatus(type, trackingId) {
+      const st = document.getElementById('st_' + trackingId).value;
+      const rm = document.getElementById('rm_' + trackingId).value;
+      const resolvedPhoto = adminResolvedPhotosMap[trackingId] || '';
+      const btn = document.getElementById('btnUpd_' + trackingId);
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'अपडेट हो रहा है...';
+      }
+
+      try {
+        const res = await callBackendApi({
+          action: 'adminUpdateRecord',
+          pin: activeAdminPin,
+          recordType: type,
+          trackingId: trackingId,
+          newStatus: st,
+          newRemarks: rm,
+          resolvedPhotoBase64: resolvedPhoto
+        });
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = 'अपडेट करें';
+        }
+        if (res.success) {
+          const rec = adminRecordsMap[trackingId] || {};
+          lastAdminSlipData = {
+            trackingId: trackingId,
+            recordType: type === 'Complaint' ? 'शिकायत' : 'सुझाव',
+            name: rec.name || 'नागरिक',
+            mobile: String(rec.mobile || '').replace(/\D/g, ''),
+            title: rec.title || '',
+            status: st,
+            remarks: rm || 'कार्रवाई पूर्ण की गई।'
+          };
+          delete adminResolvedPhotosMap[trackingId];
+          openAdminSlipModal(res.emailNotified);
+          refreshAdminData();
+        } else {
+          alert('त्रुटि: ' + (res.message || 'Update failed'));
+        }
+      } catch (err) {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = 'अपडेट करें';
+        }
+        alert('नेटवर्क त्रुटि: ' + err.message);
+      }
+    }
+
+    function openAdminSlipModal(emailNotified) {
+      const d = lastAdminSlipData;
+      document.getElementById('slipTrackId').textContent = d.trackingId;
+      document.getElementById('slipCitizenName').textContent = d.name;
+      document.getElementById('slipCitizenMobile').textContent = d.mobile;
+      document.getElementById('slipStatusBadge').textContent = d.status;
+      document.getElementById('slipRemarks').textContent = d.remarks;
+      document.getElementById('adminSlipEmailInfo').textContent = emailNotified
+        ? '✉️ नागरिक की ईमेल ID पर भी समाधान सूचना भेज दी गई है।'
+        : 'अब आप नीचे दिए बटन से सीधे नागरिक के WhatsApp पर समाधान स्लिप भेज सकते हैं:';
+      document.getElementById('adminSlipModal').classList.remove('hidden');
+    }
+
+    function closeAdminSlipModal() {
+      document.getElementById('adminSlipModal').classList.add('hidden');
+    }
+
+    function sendAdminSlipToCitizenWhatsApp() {
+      const d = lastAdminSlipData;
+      const cleanMob = d.mobile.length === 10 ? '91' + d.mobile : d.mobile;
+      const text =
+        `*वार्ड नं. 79, नगर निगम बीकानेर*\n` +
+        `जन समस्या निवारण एवं सुझाव पोर्टल\n\n` +
+        `✅ *${d.recordType} निवारण / स्थिति सूचना*\n` +
+        `• *नाम:* ${d.name}\n` +
+        `• *Tracking ID:* ${d.trackingId}\n` +
+        `• *विषय/श्रेणी:* ${d.title}\n` +
+        `• *नवीनतम स्थिति:* *${d.status}*\n` +
+        `• *कार्यालय टिप्पणी:* ${d.remarks}\n\n` +
+        `लाइव स्थिति जांचें: ${window.location.href}`;
+      window.open('https://wa.me/' + cleanMob + '?text=' + encodeURIComponent(text), '_blank');
+    }
+
+    async function saveAdminSettingsForm(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btnSaveSettings');
+      btn.disabled = true;
+      btn.textContent = 'सेव हो रहा है...';
+
+      const newSettings = {
+        PARSHAD_NAME: document.getElementById('setParshadName').value.trim(),
+        HELPLINE_NUMBER: document.getElementById('setHelpline').value.trim(),
+        HEADER_LOGO: document.getElementById('setHeaderLogo').value.trim(),
+        PARSHAD_PHOTO: document.getElementById('setParshadPhoto').value.trim(),
+        NOTIFY_FROM_EMAIL: document.getElementById('setNotifyEmail').value.trim(),
+        FESTIVAL_MSG: document.getElementById('setFestivalMsg').value.trim(),
+        FESTIVAL_START_DATE: document.getElementById('setFestivalStart').value,
+        FESTIVAL_END_DATE: document.getElementById('setFestivalEnd').value,
+        INSTAGRAM_URL: document.getElementById('setInstaUrl').value.trim(),
+        FACEBOOK_URL: document.getElementById('setFbUrl').value.trim(),
+        ADMIN_PIN: document.getElementById('setAdminPin').value.trim() || '7979'
+      };
+
+      try {
+        const res = await callBackendApi({
+          action: 'adminSaveSettings',
+          pin: activeAdminPin,
+          newSettings: newSettings
+        });
+        btn.disabled = false;
+        btn.textContent = 'सेटिंग्स सेव करें';
+        if (res.success) {
+          activeAdminPin = newSettings.ADMIN_PIN;
+          alert('सभी सेटिंग्स Google Sheet में सेव हो गई हैं!');
+          loadPortalSettings();
+        } else {
+          alert('त्रुटि: ' + (res.message || 'Save failed'));
+        }
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = 'सेटिंग्स सेव करें';
+        alert('नेटवर्क त्रुटि: ' + err.message);
+      }
+    }
+  </script>
+</body>
+</html>
